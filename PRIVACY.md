@@ -2,17 +2,28 @@
 
 This policy covers the GenoCode plugin for Claude, in both its editions: the one in the Claude
 plugin directory, and the full one from this repository with the `@genocode/agent` MCP server. It
-was last changed on 3 December 2026.
+was last changed on 4 December 2026.
 
 ## The short version
 
 The GenoCode plugin collects no data. It has no account, no tracking and no server of its own, and
-it sends nothing to GenoCode or to anyone else.
+it sends nothing to GenoCode. The only downloads it can lead to are from npm and GitHub, as
+described below.
 
 ## The plugin directory edition
 
-This edition is text only: two skills that teach Claude the GenoCode language. It runs nothing on
-your computer, reads no files of yours and makes no network requests.
+This edition is two skills: instructions that teach Claude the GenoCode language, with no tools,
+servers or hooks of their own. It collects no data. When Claude follows them:
+
+- Claude writes each creature as a `.genie` file in your project folder.
+- If Claude has a shell, the skills ask it to check and draw the creature with `genie`, the GenoCode
+  command line: it reads the `.genie` file, and `genie render` writes a `.png` picture of it. If
+  `genie` isn't installed, the skills ask Claude to install it from
+  [npm](https://www.npmjs.com/package/@genocode/cli). That download is between your computer and
+  npm, under [npm's privacy policy](https://docs.npmjs.com/policies/privacy). `genie` itself makes
+  no network requests.
+- The language docs show pictures from GitHub (`raw.githubusercontent.com`), fetched only if Claude
+  or you open them, under [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## The full plugin
 
@@ -21,6 +32,7 @@ The full plugin adds the GenoCode tools, an MCP server that runs on your compute
 - It makes no network requests and collects no data.
 - It reads only the creature code Claude gives it, and writes only the `.genie` files you ask
   Claude to save, into the folder Claude Code was started in.
+- Its skills are the same as the directory edition's, and Claude uses `genie` the same way.
 - It's downloaded from [npm](https://www.npmjs.com/package/@genocode/agent) the first time it runs.
   That download is between your computer and npm, under
   [npm's privacy policy](https://docs.npmjs.com/policies/privacy).
