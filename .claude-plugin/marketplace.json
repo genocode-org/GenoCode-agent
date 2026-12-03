@@ -9,7 +9,7 @@
     {
       "name": "genocode",
       "source": "./plugin",
-      "description": "Design GenoCode creatures: the genocode-creatures skill, and tools to check, draw and save creatures."
+      "description": "Learn GenoCode and design creatures: the genocode-tutor and genocode-creatures skills, and tools to check, draw and save creatures."
     }
   ]
 }
