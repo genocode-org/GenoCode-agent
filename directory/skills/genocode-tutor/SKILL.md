@@ -59,7 +59,7 @@ plugin:
 
 Use the best check you have:
 
-- **With the GenoCode tools** (the `genocode` MCP server): run `check_creature` for errors and
+- **With the GenoCode tools** (from the full GenoCode plugin): run `check_creature` for errors and
   warnings. Use `render_creature` to see what it draws, and compare it with what the learner meant
   to make. Once the lessons reach variants, `check_family` shows whether they blend smoothly.
 - **With a shell but no tools:** install the `genie` command as its

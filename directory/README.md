@@ -24,10 +24,10 @@ no data. See the [privacy policy](https://github.com/genocode-org/GenoCode-agent
 
 ## Checking and drawing creatures
 
-Claude can write creatures with this plugin alone. To let Claude also check them for errors and
-draw them, add the GenoCode tools, an MCP server on npm:
-[`@genocode/agent`](https://www.npmjs.com/package/@genocode/agent). The full GenoCode plugin, with the skills and the tools together,
-is in [genocode-org/GenoCode-agent](https://github.com/genocode-org/GenoCode-agent).
+Claude can write creatures with this plugin alone. The full GenoCode plugin, in
+[genocode-org/GenoCode-agent](https://github.com/genocode-org/GenoCode-agent), also has tools that
+let Claude check creatures for errors and draw them. When those tools are there, the skills use
+them.
 
 ## License
 
