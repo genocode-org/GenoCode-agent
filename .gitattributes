@@ -1,2 +1,2 @@
 * text=auto eol=lf
-*.genie text diff
+*.genie text eol=lf diff
