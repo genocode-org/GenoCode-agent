@@ -11,6 +11,7 @@
   "homepage": "https://genocode.piorek.co.za/",
   "documentationUrl": "https://genocode.piorek.co.za/docs/",
   "supportUrl": "https://github.com/genocode-org/GenoCode-agent/issues",
+  "privacyPolicyUrl": "https://github.com/genocode-org/GenoCode-agent/blob/main/PRIVACY.md",
   "repository": "https://github.com/genocode-org/GenoCode-agent",
   "license": "MIT",
   "keywords": [
