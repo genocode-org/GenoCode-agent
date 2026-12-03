@@ -62,11 +62,10 @@ The web app, to view, morph, breed and dance a creature: <https://genocode.piore
 3. **Write the creature** the user asked for. [templates/Starter.md](templates/Starter.md) and
    [examples/](examples/README.md) show how the language is used; don't copy their variants, dance
    or other features unless the request calls for them.
-4. **Check it.** With the GenoCode tools (the `genocode` MCP server,
-   [`@genocode/agent`](https://www.npmjs.com/package/@genocode/agent)): run `check_creature` and fix every
-   error and warning, then `check_family` for the morph loop checks (its other sections are
-   information). With a shell, the `genie` command does the first checks (install it as its
-   [npm page](https://www.npmjs.com/package/@genocode/cli) says):
+4. **Check it.** If you have the GenoCode tools (from the full GenoCode plugin), run
+   `check_creature` and fix every error and warning, then `check_family` for the morph loop
+   checks (its other sections are information). With a shell, the `genie` command does the first
+   checks (install it as its [npm page](https://www.npmjs.com/package/@genocode/cli) says):
 
    ```
    genie check My.genie # errors and warnings; fix every one

@@ -6,6 +6,8 @@
 // - each .genie example and template saved as a .md file that holds the code in a fenced block
 // - no tools/ folder, and the steps that ran its scripts or installed packages reworded to name the
 //   GenoCode tools and link to the npm pages instead
+// - no word of the MCP server: the directory refuses text that tells Claude or the user to add a
+//   server the plugin doesn't declare, so the tools are only named as part of the full plugin
 // - the tutor using the creatures skill's docs and examples instead of its own copies, to keep
 //   under 500 KiB
 //
@@ -34,7 +36,6 @@ const LIMIT = 500 * 1024;
 const checkOnly = process.argv.includes("--check");
 
 const CLI = "https://www.npmjs.com/package/@genocode/cli";
-const AGENT = "https://www.npmjs.com/package/@genocode/agent";
 
 const files = new Map(); // path inside directory/ -> Buffer
 
@@ -129,10 +130,10 @@ no data. See the [privacy policy](https://github.com/genocode-org/GenoCode-agent
 
 ## Checking and drawing creatures
 
-Claude can write creatures with this plugin alone. To let Claude also check them for errors and
-draw them, add the GenoCode tools, an MCP server on npm:
-[\`@genocode/agent\`](${AGENT}). The full GenoCode plugin, with the skills and the tools together,
-is in [genocode-org/GenoCode-agent](https://github.com/genocode-org/GenoCode-agent).
+Claude can write creatures with this plugin alone. The full GenoCode plugin, in
+[genocode-org/GenoCode-agent](https://github.com/genocode-org/GenoCode-agent), also has tools that
+let Claude check creatures for errors and draw them. When those tools are there, the skills use
+them.
 
 ## License
 
@@ -165,11 +166,10 @@ creatures = swap(
 5. **Look at it.** \`genie render\` draws a picture: look at it, and at each variant if there are
    any, and compare them with what was asked for.
 `,
-  `4. **Check it.** With the GenoCode tools (the \`genocode\` MCP server,
-   [\`@genocode/agent\`](${AGENT})): run \`check_creature\` and fix every
-   error and warning, then \`check_family\` for the morph loop checks (its other sections are
-   information). With a shell, the \`genie\` command does the first checks (install it as its
-   [npm page](${CLI}) says):
+  `4. **Check it.** If you have the GenoCode tools (from the full GenoCode plugin), run
+   \`check_creature\` and fix every error and warning, then \`check_family\` for the morph loop
+   checks (its other sections are information). With a shell, the \`genie\` command does the first
+   checks (install it as its [npm page](${CLI}) says):
 
    \`\`\`
    genie check My.genie # errors and warnings; fix every one
@@ -210,6 +210,12 @@ const T = "skills/genocode-tutor";
 let tutor = read(`${T}/SKILL.md`);
 tutor = swap(
   tutor,
+  "(the `genocode` MCP server)",
+  "(from the full GenoCode plugin)",
+  `${T}/SKILL.md`,
+);
+tutor = swap(
+  tutor,
   "The language is defined in the docs that come with this skill:",
   "The language is defined in the docs that come with the `genocode-creatures` skill, in the same\nplugin:",
   `${T}/SKILL.md`,
@@ -240,6 +246,16 @@ for (const [path, content] of files) {
     if (!files.has(to) && ![...files.keys()].some((f) => f.startsWith(to + "/"))) {
       throw new Error(`${path} links to ${target}, which isn't in the directory edition`);
     }
+  }
+}
+for (const [path, content] of files) {
+  if (path.endsWith(".png")) continue;
+  const found = content.toString().match(/\bMCP\b|@genocode\/agent/i);
+  if (found) {
+    throw new Error(
+      `${path} mentions "${found[0]}": the directory refuses text about a server the plugin ` +
+        "doesn't declare. Name the full GenoCode plugin instead.",
+    );
   }
 }
 if (size > LIMIT) {
