@@ -85,7 +85,18 @@ const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
 delete manifest.mcpServers;
 manifest.description =
   "Learn GenoCode and design creatures: the genocode-tutor and genocode-creatures skills. No API key needed.";
-add(".claude-plugin/plugin.json", JSON.stringify(manifest, null, 2) + "\n");
+// Links the directory shows in the listing. Rebuilt in this order so each sits after homepage.
+const listing = {};
+for (const [key, value] of Object.entries(manifest)) {
+  if (key === "homepage") {
+    listing.homepage = "https://genocode.piorek.co.za/";
+    listing.documentationUrl = "https://genocode.piorek.co.za/docs/";
+    listing.supportUrl = "https://github.com/genocode-org/GenoCode-agent/issues";
+  } else {
+    listing[key] = value;
+  }
+}
+add(".claude-plugin/plugin.json", JSON.stringify(listing, null, 2) + "\n");
 add(".claude-plugin/icon.png", readFileSync(join(FROM, ".claude-plugin/icon.png")));
 add("LICENSE", readFileSync(join(ROOT, "LICENSE")));
 add(

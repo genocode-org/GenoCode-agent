@@ -8,7 +8,9 @@
     "name": "GenoCode",
     "url": "https://github.com/genocode-org"
   },
-  "homepage": "https://github.com/genocode-org/GenoCode-agent",
+  "homepage": "https://genocode.piorek.co.za/",
+  "documentationUrl": "https://genocode.piorek.co.za/docs/",
+  "supportUrl": "https://github.com/genocode-org/GenoCode-agent/issues",
   "repository": "https://github.com/genocode-org/GenoCode-agent",
   "license": "MIT",
   "keywords": [
