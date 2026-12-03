@@ -19,8 +19,24 @@ key is needed.
   first creature to music and dance. Claude explains each idea, sets an exercise, and checks your
   code with hints rather than writing it for you.
 
-The plugin is text only: it runs nothing on your computer, makes no network requests and collects
-no data. See the [privacy policy](https://github.com/genocode-org/GenoCode-agent/blob/main/PRIVACY.md).
+## What it does on your computer
+
+The plugin is two skills: instructions for Claude, with no tools, servers or hooks of its own. It
+collects no data and sends nothing to GenoCode. When Claude follows the skills:
+
+- Claude writes each creature as a `.genie` file in your project folder.
+- If Claude has a shell, the skills ask it to check and draw the creature with `genie`, the
+  GenoCode command line
+  ([`@genocode/cli`](https://www.npmjs.com/package/@genocode/cli)):
+  `genie check` and `genie jumps` read the `.genie` file, and `genie render` also writes a
+  `.png` picture of it. If `genie` isn't
+  installed, the skills ask Claude to install it from npm, which downloads it from the npm registry.
+  `genie` itself makes no network requests. Claude Code asks before running a command, as your
+  permission settings say.
+- The language docs show pictures from GitHub (`raw.githubusercontent.com`). They're fetched only
+  if Claude or you open them.
+
+See the [privacy policy](https://github.com/genocode-org/GenoCode-agent/blob/main/PRIVACY.md).
 
 ## Checking and drawing creatures
 
