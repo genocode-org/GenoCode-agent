@@ -19,7 +19,8 @@ key is needed.
   first creature to music and dance. Claude explains each idea, sets an exercise, and checks your
   code with hints rather than writing it for you.
 
-The plugin is text only: it runs nothing on your computer and makes no network requests.
+The plugin is text only: it runs nothing on your computer, makes no network requests and collects
+no data. See the [privacy policy](https://github.com/genocode-org/GenoCode-agent/blob/main/PRIVACY.md).
 
 ## Checking and drawing creatures
 
