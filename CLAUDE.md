@@ -29,5 +29,8 @@ An AI agent that designs GenoCode creatures from a description, with Claude. It 
 - **The `genocode-creatures` skill** lives in `plugin/skills/genocode-creatures`, and
   `.claude/skills` links to it. Only its author adds rules to it. Its `docs/` are copies of GenoCode's docs and must match them:
   `npm run skill-docs` copies them from GitHub, and `npm run skill-docs:check` compares them.
+- **`directory/` is built, not written.** It's the plugin's edition for the Claude plugin directory,
+  made from `plugin/` by `npm run directory`. After any change to `plugin/`, run it; `npm run check`
+  fails while it's out of date.
 - The language itself is defined in GenoCode's
   [docs/LANGUAGE.md](https://github.com/genocode-org/GenoCode/blob/main/docs/LANGUAGE.md).

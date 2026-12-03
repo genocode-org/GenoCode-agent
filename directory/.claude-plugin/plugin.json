@@ -1,0 +1,19 @@
+{
+  "name": "genocode",
+  "displayName": "GenoCode",
+  "version": "0.2.2",
+  "description": "Learn GenoCode and design creatures: the genocode-tutor and genocode-creatures skills. No API key needed.",
+  "icon": "./.claude-plugin/icon.png",
+  "author": {
+    "name": "GenoCode",
+    "url": "https://github.com/genocode-org"
+  },
+  "homepage": "https://github.com/genocode-org/GenoCode-agent",
+  "repository": "https://github.com/genocode-org/GenoCode-agent",
+  "license": "MIT",
+  "keywords": [
+    "genocode",
+    "creatures",
+    "generative art"
+  ]
+}

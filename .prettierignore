@@ -8,3 +8,5 @@ release
 # The genocode-tutor skill too: its layout is its author's, its docs are GenoCode's and its examples
 # are genocode-creatures'.
 plugin/skills/genocode-tutor
+# Built from plugin/ by scripts/directory-edition.mjs.
+directory
