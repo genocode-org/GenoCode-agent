@@ -78,6 +78,11 @@ it move, change its genes, breed it and make it dance.
   `designCreature` for the Claude API, whose system prompt is the whole skill.
 - [`plugin`](plugin): the Claude Code plugin, listed by
   [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
+- [`directory`](directory): the edition of the plugin for the Claude plugin directory, built
+  from `plugin` by `npm run directory`. The directory takes only skills and text from an
+  organization that isn't Verified, so it has the two skills, with the sample creatures as Markdown,
+  and no MCP server or scripts. Don't edit it by hand: change `plugin`, then run
+  `npm run directory`. `npm run check` fails if it's out of date.
 - [`desktop`](desktop): the Claude Desktop extension's manifest.
 
 ## Development
@@ -95,14 +100,15 @@ on.
 
 To release, put the new version in `packages/agent/package.json`,
 `plugin/.claude-plugin/plugin.json` (twice: `version`, and the server's `@genocode/agent@…`) and
-`desktop/manifest.json` in a pull request. Once it's merged, push a tag such as `v0.2.0` on `main`.
+`desktop/manifest.json` in a pull request, and run `npm run directory`. Once it's merged, push a tag such as `v0.2.0` on `main`.
 The release workflow stages the package on npm, where it waits until you approve it on
 npmjs.com, and makes a GitHub release with `genocode.mcpb`, `genocode-creatures.zip` and
 `genocode-tutor.zip`. `node scripts/release-files.mjs` builds those files locally, after
 `npm run build`.
 
 The skill's `docs/` are copies of [GenoCode's docs](https://github.com/genocode-org/GenoCode/tree/main/docs).
-`npm run skill-docs` copies them again after GenoCode's docs change. A workflow checks every Monday
+`npm run skill-docs` copies them again after GenoCode's docs change; run `npm run directory` after
+it. A workflow checks every Monday
 that they're the same, and fails if they aren't.
 
 ## License
