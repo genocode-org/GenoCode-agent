@@ -1,7 +1,7 @@
 {
   "name": "genocode",
   "displayName": "GenoCode",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Learn GenoCode and design creatures: the genocode-tutor and genocode-creatures skills. No API key needed.",
   "icon": "./.claude-plugin/icon.png",
   "author": {
