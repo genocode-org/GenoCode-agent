@@ -4,8 +4,10 @@
 // block, and at most 500 KiB of files other than images. So this edition has both skills, with:
 //
 // - each .genie example and template saved as a .md file that holds the code in a fenced block
-// - no tools/ folder, and the steps that ran its scripts or installed packages reworded to name the
-//   GenoCode tools and link to the npm pages instead
+// - no tools/ folder, and no step that runs a command or installs a package: Claude checks a
+//   creature by reading it against the docs, and the user watches it in the app. The directory
+//   refuses a plugin that runs a little-known package (such as @genocode/cli) until a person has
+//   looked at it, so the edition doesn't ask for genie or name the GenoCode tools
 // - no word of the MCP server: the directory refuses text that tells Claude or the user to add a
 //   server the plugin doesn't declare, so the tools are only named as part of the full plugin
 // - the tutor using the creatures skill's docs and examples instead of its own copies, to keep
@@ -34,8 +36,6 @@ const FROM = join(ROOT, "plugin");
 const TO = join(ROOT, "directory");
 const LIMIT = 500 * 1024;
 const checkOnly = process.argv.includes("--check");
-
-const CLI = "https://www.npmjs.com/package/@genocode/cli";
 
 const files = new Map(); // path inside directory/ -> Buffer
 
@@ -131,14 +131,8 @@ The plugin is two skills: instructions for Claude, with no tools, servers or hoo
 collects no data and sends nothing to GenoCode. When Claude follows the skills:
 
 - Claude writes each creature as a \`.genie\` file in your project folder.
-- If Claude has a shell, the skills ask it to check and draw the creature with \`genie\`, the
-  GenoCode command line
-  ([\`@genocode/cli\`](${CLI})):
-  \`genie check\` and \`genie jumps\` read the \`.genie\` file, and \`genie render\` also writes a
-  \`.png\` picture of it. If \`genie\` isn't
-  installed, the skills ask Claude to install it from npm, which downloads it from the npm registry.
-  \`genie\` itself makes no network requests. Claude Code asks before running a command, as your
-  permission settings say.
+- The skills don't ask Claude to run any command or install anything. Claude checks a creature by
+  reading it against the language docs, and you watch it in the GenoCode app.
 - The language docs show pictures from GitHub (\`raw.githubusercontent.com\`). They're fetched only
   if Claude or you open them.
 
@@ -146,10 +140,10 @@ See the [privacy policy](https://github.com/genocode-org/GenoCode-agent/blob/mai
 
 ## Checking and drawing creatures
 
-Claude can write creatures with this plugin alone. The full GenoCode plugin, in
+Claude writes creatures with this plugin alone and checks them by reading them against the docs.
+The full GenoCode plugin, in
 [genocode-org/GenoCode-agent](https://github.com/genocode-org/GenoCode-agent), also has tools that
-let Claude check creatures for errors and draw them. When those tools are there, the skills use
-them.
+let Claude check creatures for errors and draw them.
 
 ## License
 
@@ -161,6 +155,18 @@ MIT
 
 const C = "skills/genocode-creatures";
 let creatures = read(`${C}/SKILL.md`);
+creatures = swap(
+  creatures,
+  "It works with or without a shell: with one, check your work with the tools below; without\none, follow the rules carefully and hand the file to the user to open in the app.",
+  "Follow the rules carefully, check your work by reading it, and hand the file to the user to\nopen in the app.",
+  `${C}/SKILL.md`,
+);
+creatures = swap(
+  creatures,
+  "| `genie`, the command line | [genocode-org/GenoCode-cli](https://github.com/genocode-org/GenoCode-cli) | [@genocode/cli](https://www.npmjs.com/package/@genocode/cli) |\n",
+  "",
+  `${C}/SKILL.md`,
+);
 creatures = swap(
   creatures,
   "| [tools/familycheck.mjs](tools/familycheck.mjs) | checks that variants morph smoothly (its other sections are information) |\n",
@@ -182,19 +188,35 @@ creatures = swap(
 5. **Look at it.** \`genie render\` draws a picture: look at it, and at each variant if there are
    any, and compare them with what was asked for.
 `,
-  `4. **Check it.** If you have the GenoCode tools (from the full GenoCode plugin), run
-   \`check_creature\` and fix every error and warning, then \`check_family\` for the morph loop
-   checks (its other sections are information). With a shell, the \`genie\` command does the first
-   checks (install it as its [npm page](${CLI}) says):
-
-   \`\`\`
-   genie check My.genie # errors and warnings; fix every one
-   genie jumps My.genie # colours that jump while morphing between variants
-   \`\`\`
-
-5. **Look at it.** \`render_creature\`, or \`genie render\`, draws a picture: look at it, and at
-   each variant if there are any, and compare them with what was asked for.
+  `4. **Check it** by reading it. Go through the code line by line against
+   [docs/LANGUAGE.md](docs/LANGUAGE.md), above all 11.9 (common surprises), and, if there are
+   variants, against [Making variants blend](#making-variants-blend).
+5. **Hand it over** as one \`.genie\` file, with a short summary of what it is. Tell the user to
+   open it in the [GenoCode app](https://genocode.piorek.co.za/app/) (**File › Open a .genie
+   file**) to see it and each variant, and to tell you if anything looks wrong or shows an error.
 `,
+  `${C}/SKILL.md`,
+);
+creatures = swap(
+  creatures,
+  `
+   \`\`\`
+   genie render My.genie rest.png
+   genie render --variant=Bud My.genie bud.png
+   genie render --views My.genie sides.png
+   \`\`\`
+
+6. **Hand it over** as one \`.genie\` file, with a short summary of what it is. Without a shell, say
+   that the file hasn't been checked and tell the user to open it in the app
+   (**File › Open a .genie file**).
+`,
+  "",
+  `${C}/SKILL.md`,
+);
+creatures = swap(
+  creatures,
+  "can swing a colour the long way round. `genie jumps` finds these.",
+  "can swing a colour the long way round.",
   `${C}/SKILL.md`,
 );
 add(`${C}/SKILL.md`, markdown(creatures));
@@ -207,7 +229,7 @@ let examples = read(`${C}/examples/README.md`);
 examples = swap(
   examples,
   "Every sample passes the family check, `node ../tools/familycheck.mjs <file>`\n([../tools/familycheck.mjs](../tools/familycheck.mjs)), which tests",
-  "Every sample passes the family check (`check_family` in the GenoCode tools), which tests",
+  "Every sample passes the GenoCode family check, which tests",
   `${C}/examples/README.md`,
 );
 add(`${C}/examples/README.md`, markdown(examples));
@@ -226,20 +248,27 @@ const T = "skills/genocode-tutor";
 let tutor = read(`${T}/SKILL.md`);
 tutor = swap(
   tutor,
-  "(the `genocode` MCP server)",
-  "(from the full GenoCode plugin)",
+  `Use the best check you have:
+
+- **With the GenoCode tools** (the \`genocode\` MCP server): run \`check_creature\` for errors and
+  warnings. Use \`render_creature\` to see what it draws, and compare it with what the learner meant
+  to make. Once the lessons reach variants, \`check_family\` shows whether they blend smoothly.
+- **With a shell but no tools:** install the \`genie\` command once with
+  \`npm install -g @genocode/cli\`, then run \`genie check My.genie\`, and \`genie render My.genie
+  rest.png\` to see it.
+- **With neither:** read the code line by line against LANGUAGE.md. Tell the learner you couldn't
+  run it, and ask them to say what the app shows.
+`,
+  `Read the code line by line against LANGUAGE.md. Ask the learner to open it in the
+[GenoCode app](https://genocode.piorek.co.za/app/) and say what it shows, and any error the app
+gives.
+`,
   `${T}/SKILL.md`,
 );
 tutor = swap(
   tutor,
   "The language is defined in the docs that come with this skill:",
   "The language is defined in the docs that come with the `genocode-creatures` skill, in the same\nplugin:",
-  `${T}/SKILL.md`,
-);
-tutor = swap(
-  tutor,
-  "install the `genie` command once with\n  `npm install -g @genocode/cli`, then run",
-  `install the \`genie\` command as its\n  [npm page](${CLI}) says, then\n  run`,
   `${T}/SKILL.md`,
 );
 tutor = tutor.replace(/\]\((docs|examples)\//g, "](../genocode-creatures/$1/");
@@ -267,6 +296,17 @@ for (const [path, content] of files) {
 for (const [path, content] of files) {
   if (path.endsWith(".png")) continue;
   const found = content.toString().match(/\bMCP\b|@genocode\/agent/i);
+  const runs = content
+    .toString()
+    .match(
+      /npm install|npx |genie (check|jumps|render|translate)|\b(check_creature|check_family|render_creature|list_genes|save_creature)\b|familycheck/,
+    );
+  if (runs) {
+    throw new Error(
+      `${path} mentions "${runs[0]}": the directory edition runs no commands and names no tools, ` +
+        "because the directory refuses a plugin that runs a little-known package.",
+    );
+  }
   if (found) {
     throw new Error(
       `${path} mentions "${found[0]}": the directory refuses text about a server the plugin ` +
