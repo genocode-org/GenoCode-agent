@@ -3,7 +3,7 @@
 Sixteen GenoCode creatures to learn from. Read a few before writing your own: every one was
 written in the language in [../docs/LANGUAGE.md](../docs/LANGUAGE.md).
 
-Every sample passes the family check (`check_family` in the GenoCode tools), which tests the golden rule: the creature
+Every sample passes the GenoCode family check, which tests the golden rule: the creature
 morphs, breeds and dances seamlessly. A few still have warnings, such as variants of quite different
 sizes; the tables say which.
 

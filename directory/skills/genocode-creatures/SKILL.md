@@ -12,8 +12,8 @@ creatures. **Variants** are other sets of gene values for the same program; the 
 variants form the loop the app morphs through while the creature dances.
 
 This skill is for any AI agent (Claude, Gemini, ChatGPT and others) asked to make a GenoCode
-creature. It works with or without a shell: with one, check your work with the tools below; without
-one, follow the rules carefully and hand the file to the user to open in the app.
+creature. Follow the rules carefully, check your work by reading it, and hand the file to the user to
+open in the app.
 
 ## The rules
 
@@ -46,7 +46,6 @@ creatures under `creatures/`.
 | What | GitHub | npm |
 | --- | --- | --- |
 | The language, the app and the starter creatures | [genocode-org/GenoCode](https://github.com/genocode-org/GenoCode) | [`@genocode/core`](https://www.npmjs.com/package/@genocode/core), [`@genocode/render`](https://www.npmjs.com/package/@genocode/render) |
-| `genie`, the command line | [genocode-org/GenoCode-cli](https://github.com/genocode-org/GenoCode-cli) | [`@genocode/cli`](https://www.npmjs.com/package/@genocode/cli) |
 | The VS Code extension, with a live preview | [genocode-org/GenoCode-vscode](https://github.com/genocode-org/GenoCode-vscode) | |
 
 The web app, to view, morph, breed and dance a creature: <https://genocode.piorek.co.za/app/>.
@@ -62,28 +61,12 @@ The web app, to view, morph, breed and dance a creature: <https://genocode.piore
 3. **Write the creature** the user asked for. [templates/Starter.md](templates/Starter.md) and
    [examples/](examples/README.md) show how the language is used; don't copy their variants, dance
    or other features unless the request calls for them.
-4. **Check it.** If you have the GenoCode tools (from the full GenoCode plugin), run
-   `check_creature` and fix every error and warning, then `check_family` for the morph loop
-   checks (its other sections are information). With a shell, the `genie` command does the first
-   checks (install it as its [npm page](https://www.npmjs.com/package/@genocode/cli) says):
-
-   ```
-   genie check My.genie # errors and warnings; fix every one
-   genie jumps My.genie # colours that jump while morphing between variants
-   ```
-
-5. **Look at it.** `render_creature`, or `genie render`, draws a picture: look at it, and at
-   each variant if there are any, and compare them with what was asked for.
-
-   ```
-   genie render My.genie rest.png
-   genie render --variant=Bud My.genie bud.png
-   genie render --views My.genie sides.png
-   ```
-
-6. **Hand it over** as one `.genie` file, with a short summary of what it is. Without a shell, say
-   that the file hasn't been checked and tell the user to open it in the app
-   (**File › Open a .genie file**).
+4. **Check it** by reading it. Go through the code line by line against
+   [docs/LANGUAGE.md](docs/LANGUAGE.md), above all 11.9 (common surprises), and, if there are
+   variants, against [Making variants blend](#making-variants-blend).
+5. **Hand it over** as one `.genie` file, with a short summary of what it is. Tell the user to
+   open it in the [GenoCode app](https://genocode.piorek.co.za/app/) (**File › Open a .genie
+   file**) to see it and each variant, and to tell you if anything looks wrong or shows an error.
 
 ## Making variants blend
 
@@ -96,6 +79,6 @@ Only needed when the creature has variants (rule 1). Morphing blends gene values
 - **Choice and true/false genes are the same in every variant.** They switch at the halfway point
   of a morph, so the creature would jump there.
 - **Colour ranges no wider than needed.** Hue moves along the gene's range; a whole-circle range
-  can swing a colour the long way round. `genie jumps` finds these.
+  can swing a colour the long way round.
 - **Speeds are the same in every variant.** A gene multiplied by `time` (a turning speed, a
   tempo) that differs between variants makes parts whirl round during a morph.

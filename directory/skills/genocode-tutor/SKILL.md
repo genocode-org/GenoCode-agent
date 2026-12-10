@@ -57,17 +57,9 @@ plugin:
 
 ## Checking the learner's code
 
-Use the best check you have:
-
-- **With the GenoCode tools** (from the full GenoCode plugin): run `check_creature` for errors and
-  warnings. Use `render_creature` to see what it draws, and compare it with what the learner meant
-  to make. Once the lessons reach variants, `check_family` shows whether they blend smoothly.
-- **With a shell but no tools:** install the `genie` command as its
-  [npm page](https://www.npmjs.com/package/@genocode/cli) says, then
-  run `genie check My.genie`, and `genie render My.genie
-  rest.png` to see it.
-- **With neither:** read the code line by line against LANGUAGE.md. Tell the learner you couldn't
-  run it, and ask them to say what the app shows.
+Read the code line by line against LANGUAGE.md. Ask the learner to open it in the
+[GenoCode app](https://genocode.piorek.co.za/app/) and say what it shows, and any error the app
+gives.
 
 When you report an error, say it in plain words, give the line, and use the hints in rule 2 rather
 than fixing it. A warning that doesn't stop the creature working can wait until the exercise
