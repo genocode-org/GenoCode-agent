@@ -3,7 +3,7 @@
 // and saving.
 
 import { execFile } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,6 +16,7 @@ import {
   formatText,
   formatValue,
   valuesOf,
+  withKitBlocks,
   type BuildResult,
   type CheckResult,
   type Diagnostic,
@@ -25,6 +26,32 @@ import {
 import { rasterize, type View } from "@genocode/render";
 import { encodePng } from "./png.js";
 import { SKILL } from "./skill.js";
+
+/** Gives the text of the kit called `name`, or undefined when there's no such kit. */
+export type Kits = (name: string) => string | undefined;
+
+/**
+ * Where creatures in a folder find the kits they use (a `use Name` line): `Name.genie` in the
+ * folder, then in a `kits` folder inside it, as the `genie` command does. A kit carried in the
+ * creature's own file, as a `kit Name { … }` block, comes first.
+ */
+export function kitsIn(folder: string): Kits {
+  return (name) => {
+    for (const file of [join(folder, `${name}.genie`), join(folder, "kits", `${name}.genie`)]) {
+      try {
+        return readFileSync(file, "utf8");
+      } catch {
+        // not here: try the next place
+      }
+    }
+    return undefined;
+  };
+}
+
+/** Checks a creature, finding the kits it uses with `kits`. */
+function checkWith(source: string, kits: Kits | undefined): CheckResult {
+  return kits ? check(source, { kits }) : check(source);
+}
 
 /** One line per diagnostic, `file:line:column: severity: message`. */
 export function describeDiagnostics(
@@ -103,8 +130,8 @@ export function renderPng(
 export type ToolOutput = { kind: "text"; text: string } | { kind: "png"; data: Uint8Array };
 
 /** Checking: "No problems." or the errors and warnings, one per line. */
-export function checkCreature(source: string): string {
-  const program = check(source);
+export function checkCreature(source: string, kits?: Kits): string {
+  const program = checkWith(source, kits);
   if (program.diagnostics.length === 0) {
     const formatted = formatText(source).text;
     return formatted === source
@@ -135,8 +162,9 @@ export function renderCreature(
   times: readonly number[],
   size = 384,
   look: Look = {},
+  kits?: Kits,
 ): ToolOutput[] {
-  const program = check(source);
+  const program = checkWith(source, kits);
   const say = (text: string): ToolOutput[] => [{ kind: "text", text }];
   if (!program.ok) {
     return say(
@@ -195,9 +223,9 @@ export function renderCreature(
 }
 
 /** The genes the user will be able to change, one per line. */
-export function listGenes(source: string): string {
-  const program = check(source);
-  if (!program.ok) return checkCreature(source);
+export function listGenes(source: string, kits?: Kits): string {
+  const program = checkWith(source, kits);
+  if (!program.ok) return checkCreature(source, kits);
   const lines = describeGenes(program.genes);
   return lines.length > 0 ? lines.join("\n") : "The creature has no genes.";
 }
@@ -211,13 +239,16 @@ export interface Finished {
 }
 
 /** Checks and formats a creature for saving, or explains why it can't be saved. */
-export function finishCreature(source: string): { finished: Finished } | { problem: string } {
-  const program = check(source);
+export function finishCreature(
+  source: string,
+  kits?: Kits,
+): { finished: Finished } | { problem: string } {
+  const program = checkWith(source, kits);
   if (!program.ok) {
-    return { problem: `Not saved. ${checkCreature(source)}` };
+    return { problem: `Not saved. ${checkCreature(source, kits)}` };
   }
-  if (program.file.kind !== "creature") {
-    return { problem: "Not saved: the file must start with `creature <Name>`." };
+  if (program.file.kind !== "creature" && program.file.kind !== "kit") {
+    return { problem: "Not saved: the file must start with `creature <Name>` or `kit <Name>`." };
   }
   const formatted = formatText(source).text ?? source;
   return {
@@ -236,11 +267,13 @@ const FAMILY_CHECK = fileURLToPath(new URL("tools/familycheck.mjs", SKILL));
  * Runs the skill's family check on a creature: whether it and its variants morph into each other
  * smoothly, breed and dance well. Its report, which says what passed and what failed.
  */
-export async function checkFamily(source: string): Promise<string> {
+export async function checkFamily(source: string, kits?: Kits): Promise<string> {
   const dir = mkdtempSync(join(tmpdir(), "genocode-family-"));
   try {
     const file = join(dir, "creature.genie");
-    writeFileSync(file, source);
+    // The check runs on a copy of the file in a folder of its own, so the kits it uses go in it.
+    const program = checkWith(source, kits);
+    writeFileSync(file, kits && program.ok ? withKitBlocks(program) : source);
     try {
       const { stdout } = await promisify(execFile)(process.execPath, [FAMILY_CHECK, file]);
       return stdout.trim();

@@ -16,8 +16,8 @@ and each mode's tools float in a bar under it:
   for the genes, the code and the blocks. On a computer, the bar under the creature has shortcuts
   to **Morph**, **Dance**, **Breed** and **Picture**.
 - **Morph** blends a creature into its variants and back, in a loop.
-- **Dance** moves the creature to music: a music file, a web address, the microphone or another
-  browser tab. A song pauses when you leave Dance, and carries on when you come back.
+- **Dance** moves the creature to music: music files, a folder of songs, a web address, the
+  microphone or another browser tab. A song pauses when you leave Dance, and carries on when you come back.
 - **Breed** shows a grid of variations. Click creatures to choose them as parents, then **Mutate**
   or **Breed** for a new grid. Double-click one to open it.
 - **Patterns** designs the textures and backgrounds creatures wear.
@@ -29,6 +29,8 @@ look at their code, and move their gene sliders. Every one of them was written i
 ## A first creature
 
 Choose **File › New creature** and replace the code with this:
+
+<!-- picture: guide-snowman -->
 
 ```
 creature Snowman
@@ -54,6 +56,8 @@ lays shapes where it is.
 
 Moves are measured in the turtle's own size, so after `grow 0.75` the next `forward 0.8` goes three
 quarters as far. That's why each ball sits neatly on the one below.
+
+![A white snowman of three balls, each smaller than the one below](https://raw.githubusercontent.com/genocode-org/GenoCode/main/docs/images/guide-snowman.png)
 
 ## Genes
 
@@ -87,6 +91,8 @@ repeat balls {
 ## Parts
 
 A **part** is a named piece of a creature that can be laid again and again, with its own genes:
+
+<!-- picture: guide-nose view=60,10 -->
 
 ```
 creature Snowman
@@ -126,6 +132,8 @@ part nose {
 - `lay { … }` changes only the shape being laid. Here it stretches the cone into a carrot.
 - A part's genes belong to it: in the gene panel they're `nose.reach` and `nose.carrot`.
 
+![The snowman seen a little from the side, with an orange carrot nose on its top ball](https://raw.githubusercontent.com/genocode-org/GenoCode/main/docs/images/guide-nose.png)
+
 ## Variants, morphing and dancing
 
 A **variant** is another set of gene values for the same creature:
@@ -138,6 +146,13 @@ Add that line at the end of the snowman and press **Morph**: the snowman grows i
 and back. In **Dance**, music carries it through the same loop. Pick a music file, or the
 microphone, and a dance style. Songs you've danced to are kept under **Recent** in the Music menu,
 ready to play again.
+
+Pick several music files at once, or **A folder of music…**, and the songs play one after another,
+sorted by their names; drop them on the page to do the same. The buttons beside Play (or the `,` and
+`.` keys) go to the song before and the next one. The same creature dances to them all, and changes
+its look a little with each song while the new-look button beside 2D is on. Under **Playing** in the
+Music menu, **Shuffle** mixes up the order, and **A new creature for each song** brings the next
+creature in the creature menu with each song, in its own dance style if it has one.
 
 For a song file, the app also looks up the song's timed words on [lrclib.net](https://lrclib.net),
 a free library of song words, so creatures that use `music.words` and `music.chorus` can follow the
@@ -169,6 +184,8 @@ palettes on the left, and the code is written for you. Change the code, and the 
 
 Shapes can wear textures, and a creature can carry its own background:
 
+<!-- picture: guide-marble -->
+
 ```
 creature Marble_Ball
 // A ball of marble, on an aurora.
@@ -184,6 +201,8 @@ background {
 
 The **Patterns** mode is the easiest way to find recipes like these: try kinds, hues, schemes and
 finishes, breed the ones you like, and **Copy code** or **Use as background**.
+
+![A ball of pastel pink, blue and yellow marble, on an orange and green aurora](https://raw.githubusercontent.com/genocode-org/GenoCode/main/docs/images/guide-marble.png)
 
 ## Saving and sharing
 

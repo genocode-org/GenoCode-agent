@@ -29,12 +29,15 @@ Then restart Claude Code and type `/mcp` to check that `genocode` is in the list
   - `check_creature`: errors and warnings from the GenoCode checker
   - `render_creature`: draws the creature as a picture
   - `list_genes`: lists the creature's genes
-  - `check_family`: checks that the creature and its variants morph smoothly
-  - `save_creature`: saves the creature as a `.genie` file
+  - `check_family`: checks that the creature and its variants morph smoothly, and with
+    `shuffle variants` that every pair of them does
+  - `save_creature`: saves the creature, or a kit of parts that creatures share, as a `.genie`
+    file. A creature with a `use` line finds its kit in the same folder or in a `kits` folder
+    there
 
 ## What it runs
 
-- The MCP server runs on your computer with `npx -y @genocode/agent@0.2.4`, from
+- The MCP server runs on your computer with `npx -y @genocode/agent@0.3.0`, from
   [npm](https://www.npmjs.com/package/@genocode/agent). Its source is in this repository under
   `packages/agent`. It needs [Node.js](https://nodejs.org) 22 or later.
 - The server makes no network requests and collects no data. It writes only the `.genie` files you

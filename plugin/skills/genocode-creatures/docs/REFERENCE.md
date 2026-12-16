@@ -28,7 +28,8 @@ are always in degrees.
 
 ## Contents
 
-1. [Files](#1-files): [creature](#creature), [breed](#breed), [variant](#variant)
+1. [Files](#1-files): [creature](#creature), [breed](#breed), [variant](#variant),
+   [shuffle variants](#shuffle-variants), [kit](#kit), [use](#use)
 2. [Genes, variables, parts and functions](#2-genes-variables-parts-and-functions):
    [gene](#gene), [let](#let), [assignment](#assignment), [part](#part), [function](#function),
    [return](#return)
@@ -89,8 +90,8 @@ creature Name
   [pattern](#pattern-blocks-and-files) blocks.
 - Comment lines directly below the header are the creature's description, which the app shows.
 - The top-level statements run from the top each time the creature is built.
-- Other files start with `background Name`, `dance Name` or `pattern Name` instead; see their
-  entries.
+- Other files start with `background Name`, `dance Name`, `pattern Name` or `kit Name` instead;
+  see their entries.
 
 **Example**
 
@@ -193,6 +194,218 @@ variant Wide {
 | `cap`  | 1.6          | 1      | 2.6                          |
 
 **See also:** [gene](#gene), [Variants](LANGUAGE.md#66-variants)
+
+### shuffle variants
+
+Shows the creature and its variants in a random order when morphing and dancing.
+
+```text
+shuffle variants
+```
+
+**Used in:** a creature's top level, at most once.
+
+**Remarks**
+
+- Without it, Morph and Dance go round in the order the variants are written. With it, they start
+  with the creature itself and then go round in rounds: each round shows the creature and every
+  variant once, in a random order, never the same one twice in a row.
+- It's for creatures whose variants can follow one another in any order, as in the example, where
+  every variant is the same cube, only longer, turned or another colour. A creature whose variants
+  tell a story in order, such as stages of a life, leaves it out.
+- A dance that reverses goes back the way it came.
+- `shuffle` and `variants` are ordinary names everywhere else.
+
+**Example**
+
+<!-- picture: shuffle-variants variants=all view=three-quarter -->
+
+```
+creature Gem
+// Any of its variants can follow any other.
+shuffle variants
+
+gene stretch = 1 in 0.5..2
+gene twist = 0 in 0..90
+gene shade = hsv(200, 0.6, 1) in hsv(0, 0.3, 0.5)..hsv(360, 1, 1)
+
+colour shade
+shape cube
+roll twist
+lay { grow (1, 1, stretch) }
+
+variant Long {
+  stretch = 2
+}
+
+variant Turned {
+  twist = 45
+}
+
+variant Ruby {
+  shade = hsv(350, 0.8, 0.9)
+}
+```
+
+![Four cubes side by side: the blue Gem, Long (twice as long), Turned (tipped over on one edge) and Ruby (red)](https://raw.githubusercontent.com/genocode-org/GenoCode/main/docs/images/shuffle-variants.png)
+
+**See also:** [variant](#variant), [Morphing](LANGUAGE.md#193-morphing)
+
+### kit
+
+Starts a kit: parts, functions, patterns and genes for creatures to share with [use](#use).
+
+```text
+kit Name
+kit Name { … }
+```
+
+| Parameter | Type | Description                                                         |
+| --------- | ---- | ------------------------------------------------------------------- |
+| `Name`    | name | The kit's name, which creatures use it by and its genes start with. |
+
+**Used in:** the first line of a kit file; `kit Name { … }` at the top level of a creature or kit
+file.
+
+**Remarks**
+
+- A kit holds only `use` lines, genes, parts, functions and patterns. Nothing in it runs on its
+  own: in the first example, `fin` and `swing` wait for a creature to call them.
+- Kit code is self-contained: it can't use a creature's genes or variables. A creature passes in
+  what the kit needs, as `fin`'s `size` in the first example.
+- `version 2` after a part's, function's or pattern's name makes it the item's second version;
+  without it, it's version 1. In the first example, `fin` has two. The app
+  adds versions when you change an item that creatures use, so they keep building as they did.
+- A `kit Name { … }` block carries a kit inside a file, as in the second example, where Puffer
+  brings its own kit `Spikes`. The app adds one for each kit a creature uses when you share it.
+
+**Example**
+
+```
+kit Fins
+// Fins that sway.
+
+part fin(size) {
+  lay { grow (size, 0.1, size) }
+}
+
+part fin(size) version 2 {
+  gene sway = 20 in 0..60
+  yaw swing(sway)
+  lay { grow (size, 0.1, size * 1.5) }
+}
+
+function swing(amount) {
+  return sin(time * 360) * amount
+}
+```
+
+<!-- picture: kit view=0,60 -->
+
+```
+creature Puffer
+
+use Spikes
+
+shape ball
+lay { grow 2 }
+spikes(12)
+
+kit Spikes {
+  part spikes(n) {
+    shape cone
+    repeat n as i {
+      branch {
+        yaw i * 360 / n
+        forward 1
+        lay { grow (0.2, 0.2, 0.6) }
+      }
+    }
+  }
+}
+```
+
+![Puffer seen from above: a white ball with a ring of twelve cone spikes round it, from its own kit Spikes](https://raw.githubusercontent.com/genocode-org/GenoCode/main/docs/images/kit.png)
+
+**See also:** [use](#use), [Kits](LANGUAGE.md#31-kits)
+
+### use
+
+Takes a kit's parts, functions and patterns into the creature, and its genes.
+
+```text
+use Name
+use Name item version … { gene = value … }
+```
+
+| Parameter | Type      | Description                                                          |
+| --------- | --------- | -------------------------------------------------------------------- |
+| `Name`    | name      | The kit's name.                                                      |
+| `item`    | name      | One of the kit's parts, functions, patterns or genes.                |
+| `version` | number    | Which version of `item` the creature uses.                           |
+| `gene`    | full name | One of the kit's genes, by its full name inside the kit: `fin.sway`. |
+| `value`   | any       | The creature's own value for that gene: in its range, or an option.  |
+
+**Used in:** the top level of a creature or a kit.
+
+**Remarks**
+
+- The app writes the versions when it saves the creature; an item it doesn't name is its newest
+  version. In the examples, Fish says `fin 1`, so it keeps the first `fin`, which doesn't sway.
+  Swayer names no version, so it gets the newest, `fin` version 2, which sways.
+- The kit's genes become the creature's, named after the kit: Swayer's version 2 `fin` brings the
+  gene `Fins.fin.sway`. The block lists only those whose value differs from the kit's: Swayer
+  sways by 40, not the kit's 20. Variants set them by that name, as `Calm` does.
+- The creature's own part, function or pattern comes before a kit's of the same name: Fish's own
+  `swing` is used by Fish's code, while the kit's `fin` still uses the kit's own `swing`.
+
+**Example**
+
+<!-- picture: use view=top -->
+
+```
+creature Fish
+
+use Fins fin 1
+
+shape ball
+lay { grow (1, 1, 2) }
+symmetric x {
+  move (0.8, 0, 0)
+  yaw swing(1)
+  fin(1)
+}
+
+// Fish's own swing, used above in place of the kit's
+function swing(amount) {
+  return amount * 10
+}
+```
+
+![Fish seen from above: a long white body with a round flat fin on each side, from version 1 of the kit's fin](https://raw.githubusercontent.com/genocode-org/GenoCode/main/docs/images/use.png)
+
+<!-- picture: use-newest view=70,15 -->
+
+```
+creature Swayer
+
+use Fins {
+  fin.sway = 40
+}
+
+shape ball
+lay
+forward 1
+fin(1.5)
+
+variant Calm {
+  Fins.fin.sway = 5
+}
+```
+
+![Swayer seen from the side: a ball with a long flat oval fin, from version 2 of the kit's fin](https://raw.githubusercontent.com/genocode-org/GenoCode/main/docs/images/use-newest.png)
+
+**See also:** [kit](#kit), [variant](#variant), [Kits](LANGUAGE.md#31-kits)
 
 ## 2. Genes, variables, parts and functions
 

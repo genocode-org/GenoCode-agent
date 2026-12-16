@@ -11,6 +11,7 @@ import {
   checkCreature,
   checkFamily,
   finishCreature,
+  kitsIn,
   listGenes,
   MAX_RENDER_TIMES,
   MAX_VIEWS,
@@ -45,6 +46,8 @@ const VERSION: string = JSON.parse(
 export function createServer(options: ServerOptions): McpServer {
   const server = new McpServer({ name: "genocode", version: VERSION });
   const source = z.string().describe("The whole .genie file, starting with `creature <Name>`.");
+  // A creature that uses a kit (`use Name`) finds it in the save folder, or its kits folder.
+  const kits = kitsIn(options.saveDir);
 
   server.registerTool(
     "check_creature",
@@ -53,7 +56,7 @@ export function createServer(options: ServerOptions): McpServer {
         "Check a creature for errors and warnings. Returns each problem with its line and column.",
       inputSchema: { source },
     },
-    ({ source }) => text(checkCreature(source)),
+    ({ source }) => text(checkCreature(source, kits)),
   );
 
   server.registerTool(
@@ -82,7 +85,9 @@ export function createServer(options: ServerOptions): McpServer {
       },
     },
     ({ source, times, variant, views }) => ({
-      content: toMcpContent(renderCreature(source, times ?? [], undefined, { variant, views })),
+      content: toMcpContent(
+        renderCreature(source, times ?? [], undefined, { variant, views }, kits),
+      ),
     }),
   );
 
@@ -92,7 +97,7 @@ export function createServer(options: ServerOptions): McpServer {
       description: "List a creature's genes: the values the user can change, with their ranges.",
       inputSchema: { source },
     },
-    ({ source }) => text(listGenes(source)),
+    ({ source }) => text(listGenes(source, kits)),
   );
 
   server.registerTool(
@@ -105,7 +110,7 @@ export function createServer(options: ServerOptions): McpServer {
         "what failed.",
       inputSchema: { source },
     },
-    async ({ source }) => text(await checkFamily(source)),
+    async ({ source }) => text(await checkFamily(source, kits)),
   );
 
   server.registerTool(
@@ -114,11 +119,12 @@ export function createServer(options: ServerOptions): McpServer {
       description:
         `Save the finished creature as <Name>.genie in ${options.saveDir}. It's checked and put ` +
         "in the standard layout first; a creature with errors isn't saved. Saving again replaces " +
-        "the earlier file.",
+        "the earlier file. A kit (a file starting with `kit <Name>`) is saved the same way, and " +
+        "creatures with a `use <Name>` line then find it there.",
       inputSchema: { source },
     },
     ({ source }) => {
-      const result = finishCreature(source);
+      const result = finishCreature(source, kits);
       if ("problem" in result) return text(result.problem);
       const { name, warnings } = result.finished;
       const file = join(options.saveDir, `${name}.genie`);
