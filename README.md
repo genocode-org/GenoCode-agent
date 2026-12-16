@@ -71,11 +71,15 @@ it move, change its genes, breed it and make it dance.
 
 ## What's inside
 
-- [`plugin/skills/genocode-creatures`](plugin/skills/genocode-creatures/SKILL.md): the skill. It
-  holds the rules for making creatures, the language docs and sample creatures.
+- [`plugin/skills/genocode-creatures`](plugin/skills/genocode-creatures/SKILL.md): the skill for
+  making creatures. It holds the rules for making creatures, the language docs and sample
+  creatures.
+- [`plugin/skills/genocode-tutor`](plugin/skills/genocode-tutor/SKILL.md): the skill that teaches
+  you to write GenoCode yourself, in ten lessons.
 - [`packages/agent`](packages/agent): `@genocode/agent`. It's the MCP server, with tools to check,
-  draw (a variant, or from several sides), list the genes of, family-check and save a creature, and
-  `designCreature` for the Claude API, whose system prompt is the whole skill.
+  draw (a variant, or from several sides), list the genes of, family-check and save a creature (or
+  a kit), and `designCreature` for the Claude API, whose system prompt is the whole
+  genocode-creatures skill.
 - [`plugin`](plugin): the Claude Code plugin, listed by
   [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
 - [`directory`](directory): the edition of the plugin for the Claude plugin directory, built
@@ -100,7 +104,7 @@ on.
 
 To release, put the new version in `packages/agent/package.json`,
 `plugin/.claude-plugin/plugin.json` (twice: `version`, and the server's `@genocode/agent@…`) and
-`desktop/manifest.json` in a pull request, and run `npm run directory`. Once it's merged, push a tag such as `v0.2.0` on `main`.
+`desktop/manifest.json` in a pull request, and run `npm run directory`. Once it's merged, push a tag such as `v0.3.3` on `main`.
 The release workflow stages the package on npm, where it waits until you approve it on
 npmjs.com, and makes a GitHub release with `genocode.mcpb`, `genocode-creatures.zip` and
 `genocode-tutor.zip`. `node scripts/release-files.mjs` builds those files locally, after
