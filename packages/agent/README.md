@@ -7,6 +7,7 @@ it. Or learn to write creatures yourself, with Claude as your teacher.
 The package has four parts:
 
 - **An MCP server** with tools to check, draw, list the genes of, family-check and save a creature.
+  It saves kits too, and a creature that uses a kit finds it in the save folder.
   Claude Code and Claude Desktop use it, so your Claude plan covers the work and no API key is
   needed.
 - **The `genocode-creatures` skill**, in `skill/`: the rules for making creatures, the language docs

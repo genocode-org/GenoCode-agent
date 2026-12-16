@@ -7,16 +7,22 @@
 //   1. check    errors and warnings from the checker
 //   2. morph    walks the morph loop (creature → each variant → back) and reports any change in the
 //               number of shapes or stroke points (a part popping in or out), a shape changing kind,
-//               single frames that move far more than the rest (a jump), and colours that jump
+//               single frames that move far more than the rest (a jump), and colours that jump.
+//               A creature that says `shuffle variants` can morph between any two of its family,
+//               so then every pair is checked too
 //   3. size     how big each family member is round the camera's focus point; the camera keeps
 //               the first one's framing while dancing, so the family should be about the same size
 //   4. breed    builds mutated and bred children and checks they build and stay a sensible size
 //   5. dance    builds every member at moments of a song (time, beat and music values) and checks
 //               the shape count holds steady, nothing goes non-finite and a build is fast enough
 //
+// A creature that uses a kit (`use Name`) finds it as Name.genie beside the creature, or in a
+// kits folder beside it, as the `genie` command does.
+//
 // Exit code 0 when nothing failed (warnings are allowed), 1 otherwise.
 
 import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import * as core from "@genocode/core";
 
 const args = process.argv.slice(2);
@@ -43,7 +49,17 @@ const ok = (msg) => console.log(`  ok   ${msg}`);
 // ---------- 1. check ----------
 
 console.log("1. check");
-const program = core.check(readFileSync(file, "utf8"));
+const kits = (name) => {
+  for (const path of [join(dirname(file), `${name}.genie`), join(dirname(file), "kits", `${name}.genie`)]) {
+    try {
+      return readFileSync(path, "utf8");
+    } catch {
+      // not here: try the next place
+    }
+  }
+  return undefined;
+};
+const program = core.check(readFileSync(file, "utf8"), { kits });
 for (const d of program.diagnostics) {
   const line = program.lines ? lineOf(d.span.start) : "?";
   (d.severity === "error" ? fail : warn)(`line ${line}: ${d.message}`);
@@ -207,6 +223,56 @@ if (family.length < 2) {
   for (const j of colourJumps.slice(0, 5))
     fail(`a colour leaps ${j.degrees.toFixed(0)}°, ${names[j.from]} → ${names[j.to]} at ${j.t.toFixed(2)}`);
   if (colourJumps.length === 0) ok("no colour jumps");
+
+  // With `shuffle variants`, Morph and Dance go from any member to any other, not only to the
+  // next one in the loop, so the pairs that aren't neighbours must blend as well as the loop does.
+  if (program.shuffled && family.length > 3) {
+    const usualMove = moves.length > 0 ? moves.map((m) => m.most).sort((x, y) => x - y)[moves.length >> 1] || 1e-9 : 1e-9;
+    const worstMove = Math.max(0, ...moves.map((m) => m.most));
+    const problems = [];
+    for (let i = 0; i < family.length; i++) {
+      for (let j = i + 1; j < family.length; j++) {
+        if (j === i + 1 || (i === 0 && j === family.length - 1)) continue; // neighbours: done above
+        const at = (t) =>
+          placements(
+            build(
+              core.morph({ genes: program.genes, values: family[i] }, { genes: program.genes, values: family[j] }, t)
+                .values,
+            ).shapes,
+          );
+        const where = (t) => `${names[i]} → ${names[j]} at ${t.toFixed(2)}`;
+        let a = { ps: at(0) };
+        for (let s = 1; s <= STEPS; s++) {
+          const b = { ps: at(s / STEPS) };
+          const sameKinds = a.ps.length === b.ps.length && a.ps.every((p, x) => p.kind === b.ps[x].kind);
+          if (!sameKinds) {
+            const d = massChange(a, b);
+            if (d > 10 * usualChange && d > 0.01 * total(a)) problems.push(`a part pops in or out, ${where(s / STEPS)}`);
+          } else {
+            let most = 0;
+            const tiny = 1e-3 * Math.max(0, ...a.ps.map((q) => scale(q.m) || 0));
+            for (let x = 0; x < a.ps.length; x++) {
+              if (Math.max(scale(a.ps[x].m), scale(b.ps[x].m)) < tiny) continue;
+              const pa = pos(a.ps[x].m);
+              const pb = pos(b.ps[x].m);
+              const d = Math.hypot(pa[0] - pb[0], pa[1] - pb[1], pa[2] - pb[2]) + Math.abs(scale(a.ps[x].m) - scale(b.ps[x].m));
+              if (Number.isFinite(d)) most = Math.max(most, d);
+            }
+            if (most > 10 * usualMove && most > 0.05 && most > 1.5 * worstMove)
+              problems.push(`a jump ${(most / usualMove).toFixed(0)}× the usual move, ${where(s / STEPS)}`);
+          }
+          a = b;
+        }
+        // The colour check above, on a family of creature → i → j, keeping only i → j.
+        const pair = { ...program, variants: [{ name: names[i], values: family[i] }, { name: names[j], values: family[j] }] };
+        for (const c of core.colourJumps(pair))
+          if (c.from === 1 && c.to === 2) problems.push(`a colour leaps ${c.degrees.toFixed(0)}°, ${where(c.t)}`);
+      }
+    }
+    for (const p of problems.slice(0, 5)) fail(`shuffled: ${p}`);
+    if (problems.length > 5) fail(`… ${problems.length} problems in the shuffled pairs in all`);
+    if (problems.length === 0) ok("shuffle variants: every other pair of the family blends as smoothly as the loop");
+  }
 }
 
 // ---------- 3. size ----------

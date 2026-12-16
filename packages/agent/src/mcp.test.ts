@@ -64,6 +64,17 @@ describe("MCP server", () => {
     expect(refused!.text).toContain("Not saved");
   });
 
+  it("saves a kit, and creatures find it in the folder", async () => {
+    const kit = "kit Garden\n\npart leaf {\n  forward 1\n  lay\n}\n";
+    const creature = "creature Sprout\n\nuse Garden\n\nleaf\n";
+    expect((await call("check_creature", { source: creature }))[0]!.text).toContain("error");
+    const [saved] = await call("save_creature", { source: kit });
+    expect(saved!.text).toBe(`Saved Garden to ${join(dir, "Garden.genie")}.`);
+    expect(await call("check_creature", { source: creature })).toEqual([
+      { type: "text", text: "No problems." },
+    ]);
+  });
+
   it("has a prompt that asks for a creature with the skill", async () => {
     const { messages } = await client.getPrompt({
       name: "design_creature",

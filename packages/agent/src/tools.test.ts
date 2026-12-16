@@ -1,3 +1,6 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { check } from "@genocode/core";
 import { describe, expect, it } from "vitest";
 import {
@@ -5,6 +8,7 @@ import {
   checkFamily,
   describeGenes,
   finishCreature,
+  kitsIn,
   listGenes,
   MAX_RENDER_TIMES,
   renderCreature,
@@ -20,6 +24,11 @@ const FAMILY =
 // The variant has more balls, so they pop in while it morphs.
 const POPPING =
   "creature P\ngene n = 1 in 1..4 step 1 // how many\nrepeat n {\n  lay\n  forward 1\n}\n\nvariant Many {\n  n = 4\n}\n";
+// A kit with a leaf, and a creature that uses it, with a shorter leaf of its own.
+const KIT =
+  "kit Garden\n\npart leaf {\n  gene size = 0.5 in 0.2..2 // how long\n  forward size\n  lay\n}\n";
+const SPROUT =
+  "creature Sprout\n\nuse Garden {\n  leaf.size = 0.8\n}\n\nlay\nleaf\nleaf\n\nvariant Long { Garden.leaf.size = 1.5 }\n";
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 
 describe("check_creature", () => {
@@ -150,5 +159,40 @@ describe("save_creature", () => {
     expect(finishCreature("background Sky\nfill red\n")).toEqual({
       problem: expect.stringContaining("creature <Name>"),
     });
+  });
+
+  it("saves a kit too", () => {
+    expect(finishCreature(KIT)).toEqual({
+      finished: { name: "Garden", source: KIT, warnings: [] },
+    });
+  });
+});
+
+describe("kits", () => {
+  it("finds a kit beside the creature, then in a kits folder", () => {
+    const dir = mkdtempSync(join(tmpdir(), "genocode-kits-"));
+    try {
+      const kits = kitsIn(dir);
+      expect(kits("Garden")).toBeUndefined();
+      mkdirSync(join(dir, "kits"));
+      writeFileSync(join(dir, "kits", "Garden.genie"), KIT);
+      expect(kits("Garden")).toBe(KIT);
+      writeFileSync(join(dir, "Garden.genie"), KIT.replace("0.5", "0.7"));
+      expect(kits("Garden")).toContain("0.7");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("checks, draws, lists and checks the family of a creature that uses a kit", async () => {
+    const kits = (name: string) => (name === "Garden" ? KIT : undefined);
+    expect(checkCreature(SPROUT)).toContain("error");
+    expect(checkCreature(SPROUT, kits)).toBe("No problems.");
+    expect(renderCreature(SPROUT, [0], 32, {}, kits)[0]).toEqual({
+      kind: "text",
+      text: "time = 0: 3 shapes",
+    });
+    expect(listGenes(SPROUT, kits)).toContain("Garden.leaf.size = 0.8 in 0.2..2");
+    expect(await checkFamily(SPROUT, kits)).toContain("PASSED");
   });
 });
