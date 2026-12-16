@@ -6,6 +6,7 @@ A GenoCode creature. Save the code below as `Flowerball.genie` to open it in the
 creature Flowerball
 // A ball of beads in rings, which opens out into a flat disc, crowned by five curling petals.
 // Inspired by Flowerball, a DancerDNA creature.
+shuffle variants
 
 gene marbling = 0.5 in 0..1 // how much its petals wear their marble texture, as the Marbled variant does
 

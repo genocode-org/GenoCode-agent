@@ -8,6 +8,10 @@ Every sample passes the family check, `node ../tools/familycheck.mjs <file>`
 morphs, breeds and dances seamlessly. A few still have warnings, such as variants of quite different
 sizes; the tables say which.
 
+Aetherion, Breeze, Cobra, Flowerball, Greenbay, Neuron, Starfish, Star and Transformer say
+`shuffle variants`, so Morph and Dance show their variants in a random order. Any variant can then
+follow any other, and the family check also tests that every pair of them blends.
+
 ## Best models for a new creature
 
 These show the techniques the rules ask for most clearly.
