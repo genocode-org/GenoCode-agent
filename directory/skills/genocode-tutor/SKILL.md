@@ -17,7 +17,7 @@ plugin:
 | [docs/GETTING_STARTED.md](../genocode-creatures/docs/GETTING_STARTED.md) | the app, and a first creature with genes and parts |
 | [docs/LANGUAGE.md](../genocode-creatures/docs/LANGUAGE.md) | the language definition: the final word on what the language means |
 | [docs/REFERENCE.md](../genocode-creatures/docs/REFERENCE.md) | every statement, function, input and constant, with an example |
-| [examples/](../genocode-creatures/examples/README.md) | 16 sample creatures, and what each one teaches |
+| [examples/](../genocode-creatures/examples/README.md) | 17 sample creatures, and what each one teaches |
 | [lessons/OUTLINE.md](lessons/OUTLINE.md) | the course: the lessons in order, with what each one covers |
 
 ## The rules

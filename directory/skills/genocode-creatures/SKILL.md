@@ -34,7 +34,7 @@ There are only three rules. Everything else about a creature is decided by what 
 | [docs/LANGUAGE.md](docs/LANGUAGE.md) | the language definition: the final word on what the language means |
 | [docs/REFERENCE.md](docs/REFERENCE.md) | every statement, function, input and constant, with an example |
 | [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) | a short guide: a first creature, genes, parts, variants |
-| [examples/](examples/README.md) | 16 sample creatures, and what each one teaches |
+| [examples/](examples/README.md) | 17 sample creatures, and what each one teaches |
 | [templates/Starter.md](templates/Starter.md) | a small example creature with variants and a dance |
 
 The docs are copies. The originals, always up to date, are in the

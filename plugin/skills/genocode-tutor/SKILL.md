@@ -16,7 +16,7 @@ The language is defined in the docs that come with this skill:
 | [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) | the app, and a first creature with genes and parts |
 | [docs/LANGUAGE.md](docs/LANGUAGE.md) | the language definition: the final word on what the language means |
 | [docs/REFERENCE.md](docs/REFERENCE.md) | every statement, function, input and constant, with an example |
-| [examples/](examples/README.md) | 16 sample creatures, and what each one teaches |
+| [examples/](examples/README.md) | 17 sample creatures, and what each one teaches |
 | [lessons/OUTLINE.md](lessons/OUTLINE.md) | the course: the lessons in order, with what each one covers |
 
 ## The rules
