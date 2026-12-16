@@ -6,6 +6,7 @@ A GenoCode creature. Save the code below as `Star.genie` to open it in the [Geno
 creature Star
 // Five arms of interlocking rings, like chains, bending and swelling as they reach out.
 // Inspired by Star, a DancerDNA creature.
+shuffle variants
 
 gene overall = 1 in 0.1..4 log // how big the whole creature is
 gene twist = -29.76 in -45.84..45.84 // how far the arms twist

@@ -6,6 +6,7 @@ A GenoCode creature. Save the code below as `Greenbay.genie` to open it in the [
 creature Greenbay
 // A frond of leaves and buds, curling and growing segment by segment.
 // Inspired by Greenbay, a DancerDNA creature.
+shuffle variants
 
 gene frond_size = 1 in 0.25..4 log // how big the whole frond is
 gene tilt = 106 in 45..135 // how far the frond tips up

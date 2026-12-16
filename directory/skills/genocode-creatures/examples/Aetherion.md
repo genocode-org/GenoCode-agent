@@ -5,6 +5,7 @@ A GenoCode creature. Save the code below as `Aetherion.genie` to open it in the 
 ```genie
 creature Aetherion
 // An abstract entity formed from impossible geometry and living energy.
+shuffle variants
 
 gene arms = 9 in 4..16 step 1
 gene segments = 18 in 8..32 step 1
