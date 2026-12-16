@@ -14,7 +14,7 @@ key is needed.
 
 - **The `genocode-creatures` skill** teaches Claude the language and the rules for making
   creatures: the language definition, a reference of every statement and function, a getting
-  started guide, 16 example creatures and a starter template.
+  started guide, 17 example creatures and a starter template.
 - **The `genocode-tutor` skill** teaches you to write GenoCode yourself, in ten lessons from a
   first creature to music and dance. Claude explains each idea, sets an exercise, and checks your
   code with hints rather than writing it for you.
