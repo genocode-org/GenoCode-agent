@@ -1,6 +1,6 @@
 {
   "name": "@genocode/agent",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Design GenoCode creatures with Claude, or learn to write them: an MCP server with tools to check, draw and save creatures, the genocode-creatures and genocode-tutor skills, and an agent for the Claude API.",
   "keywords": [
     "genocode",
@@ -46,7 +46,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.134.0",
-    "@genocode/core": "0.13.0",
+    "@genocode/core": "0.13.2",
     "@genocode/render": "0.16.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.6.7"
