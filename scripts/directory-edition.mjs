@@ -10,8 +10,8 @@
 //   looked at it, so the edition doesn't ask for genie or name the GenoCode tools
 // - no word of the MCP server: the directory refuses text that tells Claude or the user to add a
 //   server the plugin doesn't declare, so the tools are only named as part of the full plugin
-// - the tutor using the creatures skill's docs and examples instead of its own copies, to keep
-//   under 500 KiB
+// - the tutor using the creatures skill's docs and examples instead of its own copies, and the
+//   CobraTextured sample left out, to keep under 500 KiB
 //
 // The full plugin, with the MCP server, stays in plugin/ and in this repository's marketplace.
 //
@@ -232,11 +232,31 @@ examples = swap(
   "Every sample passes the GenoCode family check, which tests",
   `${C}/examples/README.md`,
 );
+// CobraTextured is Cobra with textures on top: left out of this edition to keep under 500 KiB.
+const LEFT_OUT = ["examples/CobraTextured.genie"];
+examples = swap(
+  examples,
+  "Seventeen GenoCode creatures",
+  "Sixteen GenoCode creatures",
+  `${C}/examples/README.md`,
+);
+examples = swap(
+  examples,
+  "Cobra, CobraTextured, Flowerball",
+  "Cobra, Flowerball",
+  `${C}/examples/README.md`,
+);
+examples = swap(
+  examples,
+  "| [CobraTextured.genie](CobraTextured.genie) | the same snakes with patterned skin and a pearl that changes with the bass | textures made with `pattern` and `mixed`, worn on top of the colours; a texture that follows the music |\n",
+  "",
+  `${C}/examples/README.md`,
+);
 add(`${C}/examples/README.md`, markdown(examples));
 
 for (const folder of ["examples", "templates"]) {
   for (const name of readdirSync(join(FROM, C, folder))) {
-    if (!name.endsWith(".genie")) continue;
+    if (!name.endsWith(".genie") || LEFT_OUT.includes(`${folder}/${name}`)) continue;
     const base = name.slice(0, -".genie".length);
     add(`${C}/${folder}/${base}.md`, genieAsMarkdown(base, read(`${C}/${folder}/${name}`)));
   }

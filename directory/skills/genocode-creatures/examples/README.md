@@ -1,13 +1,13 @@
 # Sample creatures
 
-Seventeen GenoCode creatures to learn from. Read a few before writing your own: every one was
+Sixteen GenoCode creatures to learn from. Read a few before writing your own: every one was
 written in the language in [../docs/LANGUAGE.md](../docs/LANGUAGE.md).
 
 Every sample passes the GenoCode family check, which tests the golden rule: the creature
 morphs, breeds and dances seamlessly. A few still have warnings, such as variants of quite different
 sizes; the tables say which.
 
-Aetherion, Breeze, Cobra, CobraTextured, Flowerball, Greenbay, Neuron, Starfish, Star and
+Aetherion, Breeze, Cobra, Flowerball, Greenbay, Neuron, Starfish, Star and
 Transformer say `shuffle variants`, so Morph and Dance show their variants in a random order. Any
 variant can then follow any other, and the family check also tests that every pair of them blends.
 
@@ -22,7 +22,6 @@ These show the techniques the rules ask for most clearly.
 | [Tentacles.genie](Tentacles.md) | a ball with tentacles that are born, live and die | variants as the stages of one life; parts that appear and vanish by growing and shrinking; `random` used per tentacle |
 | [Oak.genie](Oak.md) | a realistic tree whose leaves flutter | strokes for a trunk and branches; an upright dance; a big creature that still builds fast enough |
 | [Cobra.genie](Cobra.md) | two mirrored snakes that sway and twist | a chain where every step grows, rolls and turns by gene amounts; eleven very different variants of one structure; its own dance |
-| [CobraTextured.genie](CobraTextured.md) | the same snakes with patterned skin and a pearl that changes with the bass | textures made with `pattern` and `mixed`, worn on top of the colours; a texture that follows the music |
 | [Breeze.genie](Breeze.md) | sprays of rings blowing round a ball | twenty variants from one short program; colours shading with height and depth |
 | [Transformer.genie](Transformer.md) | shapes scattered in waves and mirrored into all eight corners | mirroring by genes into all eight corners (`mirror_x`, …: −1 is an exact mirror); mixed shapes |
 | [Flowerball.genie](Flowerball.md) | a ball of beads that opens into a disc, crowned by petals | rings of shapes; a creature that changes form a lot across its variants (sizes vary up to 4.9×, a warning) |
