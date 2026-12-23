@@ -97,24 +97,31 @@ Each exercise is set in words. The learner writes the code; see the rules in
 - **Common mistakes:** every music value is 0 when no music plays; `music.note` is a hue and wraps
   from 360 to 0
 
-## 10. Strokes, textures and backgrounds
+## 10. Strokes, textures, backgrounds and the camera
 
-- **Covers:** `stroke { }`, `texture`, `pattern`, `background { }`, **Patterns**
-- **Read:** sections 12.1, 14, 15
+- **Covers:** `stroke { }`, `texture`, `pattern`, `background { }`, **Patterns**,
+  `focuspoint`, `camera`
+- **Read:** sections 12.1, 14, 15, 11.8
 - **Study:** [Oak.genie](../examples/Oak.genie), strokes for a trunk and
   branches
-- **Exercise:** give the creature a tail drawn as one stroke, a texture and a background
+- **Exercise:** give the creature a tail drawn as one stroke, a texture and a background. Then place
+  the camera so it looks at the creature's head from above and to one side.
 - **Common mistakes:** inside `stroke { }`, `lay` adds a point to the tube instead of laying a
-  shape
+  shape; the camera always looks at the focus point, so turning the turtle on the spot doesn't aim
+  it; without a `branch`, the moves that place the camera also move whatever is laid after them
 
 ## Your own creature
 
 The learner designs and writes a creature of their own, using what the lessons covered. Offer three
 levels to choose from:
 
-- **Easy:** TODO
-- **Medium:** TODO
-- **Above medium:** TODO
+- **Easy:** a flower, with genes for the number of petals, their length and their colour, and two
+  variants that blend smoothly in **Morph** (lessons 1 to 8)
+- **Medium:** a fish that swims: its tail and fins move with `time`, its two sides mirror each other,
+  and the camera shows it from the side (adds lessons 9 and 10)
+- **Above medium:** a dancer that follows the music: its body swells with the bass, its arms move on
+  the beat, and it has its own `dance { }` and background. It keeps moving when no music plays, and
+  has at least two variants (all ten lessons)
 
 Check each step with them, as in the lessons, and when it's done, help them save it (**File ›
 Download .genie…**) and record a video of it dancing.
