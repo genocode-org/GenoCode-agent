@@ -28,7 +28,7 @@ const POPPING =
 const KIT =
   "kit Garden\n\npart leaf {\n  gene size = 0.5 in 0.2..2 // how long\n  forward size\n  lay\n}\n";
 const SPROUT =
-  "creature Sprout\n\nuse Garden {\n  leaf.size = 0.8\n}\n\nlay\nleaf\nleaf\n\nvariant Long { Garden.leaf.size = 1.5 }\n";
+  "creature Sprout\n\nuse Garden {\n  leaf.size = 0.8\n}\n\nlay\nleaf\nleaf\n\nvariant Long {\n  Garden.leaf.size = 1.5\n}\n";
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 
 describe("check_creature", () => {
