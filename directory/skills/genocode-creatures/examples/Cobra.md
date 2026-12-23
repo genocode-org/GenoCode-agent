@@ -68,9 +68,9 @@ part snake(side) {
   repeat 29 as k {
     let along = (k + 1) / 30
     forward 0.45
-    yaw sway * sin(180 * sway_waves * along)
-    pitch rise * sin(180 * rise_waves * along)
-    roll twist * sin(180 * twist_waves * (along - 1))
+    turn left sway * sin(180 * sway_waves * along)
+    turn down rise * sin(180 * rise_waves * along)
+    roll right twist * sin(180 * twist_waves * (along - 1))
     grow taper
     forward 0.45
     colour skin(bump(along))
@@ -78,7 +78,7 @@ part snake(side) {
     total_z += turtle.position.z
     lay
     branch {
-      pitch 90
+      turn down 90
       let reach = (fin.x * sin(180 * fin_waves.x * along), fin.y * sin(180 * fin_waves.y * along), fin.z * sin(180 * fin_waves.z * (along - 1)))
       move reach
       colour fins(bump(along))
@@ -98,9 +98,9 @@ part pearl_ring {
   colour pearl_colour
   grow pearl_size
   lay
-  pitch ring_tilt.x
-  yaw ring_tilt.y
-  roll ring_tilt.z
+  turn down ring_tilt.x
+  turn left ring_tilt.y
+  roll right ring_tilt.z
   grow ring_size
   shape ring
   colour ring_colour

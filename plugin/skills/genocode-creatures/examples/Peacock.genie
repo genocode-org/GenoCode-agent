@@ -77,7 +77,7 @@ branch {
 
 // It turns itself to show off, left and right, but never so far that its back faces the viewer:
 // its dance has no spin, so this is the only turning it does
-yaw clamp(show * wave(time / show_time) + sway * wave(time / sway_time) * mix(0.4, 1, playing), -85, 85)
+turn left clamp(show * wave(time / show_time) + sway * wave(time / sway_time) * mix(0.4, 1, playing), -85, 85)
 
 // The grass it stands on
 branch {
@@ -95,9 +95,9 @@ move (0, height - drop, 0)
 // The fan, behind the body
 branch {
   move (0, 0.35 * bulk, -0.9 * bulk)
-  pitch -90 // the heading points up; the turtle's up now points back, away from the viewer
-  pitch -mix(80, lean, clamp(open, 0, 1))
-  roll rattle * 0.15 * wave(time * 7)
+  turn up 90 // the heading points up; the turtle's up now points back, away from the viewer
+  turn up mix(80, lean, clamp(open, 0, 1))
+  roll right rattle * 0.15 * wave(time * 7)
   repeat rows as r {
     branch {
       move (0, -0.06 * r, 0) // each row lies in front of the one before
@@ -106,8 +106,8 @@ branch {
       repeat feathers as k {
         branch {
           let u = (k + 0.5 * (r % 2)) / feathers
-          yaw (u - 0.5) * reach
-          yaw rattle * 0.45 * wave(time * 9 + k * 0.37 + r * 0.25)
+          turn left (u - 0.5) * reach
+          turn left rattle * 0.45 * wave(time * 9 + k * 0.37 + r * 0.25)
           feather(size, u)
         }
       }
@@ -120,8 +120,8 @@ branch {
     let reach = min(fan * open, 230) * 0.7
     repeat 15 as k {
       branch {
-        yaw (k / 14 - 0.5) * reach
-        yaw rattle * 0.2 * wave(time * 9 + k * 0.29)
+        turn left (k / 14 - 0.5) * reach
+        turn left rattle * 0.2 * wave(time * 9 + k * 0.29)
         tail_feather(train * 0.42)
       }
     }
@@ -136,7 +136,7 @@ body
 // The neck and head
 branch {
   move (0, 0.55 * bulk, 0.75 * bulk)
-  pitch -82
+  turn up 82
   neck_and_head
 }
 
@@ -144,8 +144,8 @@ branch {
 symmetric x {
   branch {
     move (0.7 * bulk, 0.05 * bulk, -0.1 * bulk)
-    roll -clamp(open, 0, 1) * 18 - rattle * 0.4 * wave(time * 6)
-    pitch 12
+    roll left clamp(open, 0, 1) * 18 + rattle * 0.4 * wave(time * 6)
+    turn down 12
     folded_wing
   }
 }
@@ -234,7 +234,7 @@ part down_tuft {
   sharpness 0
   repeat 16 as k {
     branch {
-      yaw -80 + 160 * frac(k * 0.618)
+      turn right 80 - 160 * frac(k * 0.618)
       forward bulk * (0.15 + 0.45 * frac(k * 0.414))
       move (0, 0.18 * bulk, 0)
       colour hsv(40, 0.05, 0.9 + 0.08 * frac(k * 0.31))
@@ -258,12 +258,12 @@ part body {
   shine 0.6
   sharpness 0.5
   branch {
-    pitch -12
+    turn up 12
     lay { grow (1.5 * bulk, 1.6 * bulk, 2.1 * bulk) }
   }
   // the back half in its own darker colour: a slightly smaller egg pushed backwards
   branch {
-    pitch -12
+    turn up 12
     back 0.2 * bulk
     colour mantle
     lay { grow (1.46 * bulk, 1.56 * bulk, 1.85 * bulk) }
@@ -275,8 +275,8 @@ part body {
     repeat across as k {
       branch {
         let round_by = (k - (across - 1) / 2) * 17
-        yaw round_by
-        pitch -up
+        turn left round_by
+        turn up up
         let out = surface(round_by, up)
         let c = plumage
         colour hsv(c.hue + shimmer * wave(row * 0.13 + k * 0.07 - time * 0.2), c.sat, c.val * (0.85 + 0.15 * cos(up)))
@@ -292,8 +292,8 @@ part body {
     repeat across as k {
       branch {
         let round_by = 180 + (k - (across - 1) / 2) * 17
-        yaw round_by
-        pitch -up
+        turn left round_by
+        turn up up
         let out = surface(round_by, up)
         colour hsv(mantle.hue + 6 * wave(row * 0.21 + k * 0.13), mantle.sat, mantle.val * (0.85 + 0.25 * frac(k * 0.37 + row * 0.5)))
         forward out * 0.97 * bulk
@@ -316,9 +316,9 @@ part neck_and_head {
     colour hsv(c.hue + shimmer * 0.6 * wave(t * 0.7 - time * 0.2), c.sat, c.val)
     lay { grow mix(0.72, 0.4, t) * bulk }
     forward along
-    pitch (42 + bob * kick * 2) / beads
+    turn down (42 + bob * kick * 2) / beads
   }
-  pitch 42 + bob * kick * 0.3
+  turn down 42 + bob * kick * 0.3
   head
 }
 
@@ -331,13 +331,13 @@ part head {
   // the crown of plumes
   branch {
     move (0, 0.15 * bulk, -0.05 * bulk)
-    pitch -90 - crest_lean
+    turn up 90 + crest_lean
     shape tube
     colour mix(crest_colour, black, 0.3)
     repeat 7 as k {
       branch {
-        yaw (k - 3) * 9
-        pitch (k - 3) * 2
+        turn left (k - 3) * 9
+        turn down (k - 3) * 2
         let h = crest * bulk * (1 - abs(k - 3) * 0.06)
         branch {
           forward h * 0.5
@@ -355,7 +355,7 @@ part head {
   // the beak
   branch {
     forward 0.32 * bulk
-    pitch 8
+    turn down 8
     shape cone
     colour hsv(35, 0.25, 0.6)
     shine 0.6
@@ -366,7 +366,7 @@ part head {
   branch {
     forward 0.22 * bulk
     move (0, -0.2 * bulk, 0)
-    pitch 75 + bob * kick * 0.4
+    turn down 75 + bob * kick * 0.4
     forward 0.25 * wattle * bulk
     shape ball
     colour hsv(355, 0.85, 0.8)
@@ -377,7 +377,7 @@ part head {
   // eyes, each in a patch of bare skin
   symmetric x {
     branch {
-      yaw 50
+      turn left 50
       forward 0.24 * bulk
       shape ball
       colour face
@@ -400,7 +400,7 @@ part folded_wing {
     let t = k / 5
     branch {
       move (0, 0.25 * bulk - t * 0.35 * bulk, 0.4 * bulk - t * 0.6 * bulk)
-      pitch -5 + t * 10
+      turn up 5 - t * 10
       back (0.3 + t * 0.4) * bulk
       let bar = clamp(wave(t * 2.5) * 2, 0, 1) * wing_bars
       colour mix(mix(wing, mix(wing, black, 0.6), bar), primaries, smoothmix(0, 1, (t - 0.5) * 2.5))
@@ -423,9 +423,9 @@ part leg(hip_y) {
   branch {
     move hip
     let tilt = atan2(gap.z, -gap.y)
-    yaw atan2(gap.x, -gap.y) // a small tilt outwards
-    pitch 90 - tilt
-    pitch bend
+    turn left atan2(gap.x, -gap.y) // a small tilt outwards
+    turn down 90 - tilt
+    turn down bend
     // the thigh is hidden in feathers, the back's colour lit a little by the breast's. Only the
     // brightness is blended: blending the hues of two colours that are nearly opposite would make
     // the colour flip round the wheel while the bird morphs
@@ -439,7 +439,7 @@ part leg(hip_y) {
     forward bone
     shape ball
     lay { grow 0.14 * bulk }
-    pitch -2 * bend
+    turn up 2 * bend
     shape tube
     branch {
       forward bone * 0.5
@@ -453,16 +453,16 @@ part leg(hip_y) {
     colour legs
     lay { grow 0.12 * bulk }
     shape cone
-    pitch 8
+    turn down 8
     repeat 3 as k {
       branch {
-        yaw (k - 1) * 30
+        turn left (k - 1) * 30
         forward 0.28 * bulk
         lay { grow (0.07, 0.05, 0.56) * bulk }
       }
     }
     branch {
-      yaw 180
+      turn left 180
       forward 0.15 * bulk
       lay { grow (0.06, 0.05, 0.3) * bulk }
     }
@@ -478,10 +478,10 @@ part grass_tuft {
       // spread over a disc, not in a ring: the distance out uses another step than the angle
       let a = k * 137.5
       let r = 0.3 + 2 * sqrt(frac(k * 0.4142 + 0.13))
-      yaw a
+      turn left a
       forward r * bulk
-      pitch -90
-      pitch 12 * noise(k * 0.7) + 8 * wave(time / sway_time + k * 0.05) * mix(0.3, 1, playing)
+      turn up 90
+      turn down 12 * noise(k * 0.7) + 8 * wave(time / sway_time + k * 0.05) * mix(0.3, 1, playing)
       let h = grass * (0.6 + 0.5 * frac(k * 0.371)) * bulk
       colour hsv(95 + 25 * noise(k * 1.3), 0.7, 0.35 + 0.25 * frac(k * 0.29))
       forward h * 0.5

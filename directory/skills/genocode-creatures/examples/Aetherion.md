@@ -24,7 +24,7 @@ function shown(amount) {
   return max(amount, 0.000001)
 }
 
-pitch -90
+turn up 90
 
 // Central energy core
 branch {
@@ -41,8 +41,8 @@ repeat 16 as i {
   branch {
     let angle = 360 * i / arms
 
-    yaw angle
-    pitch twist
+    turn left angle
+    turn down twist
     forward radius * 0.45
 
     shape cube
@@ -74,7 +74,7 @@ repeat 12 as k {
       let a = 360 * s / pieces
       let nextA = 360 * (s + 1) / pieces
 
-      yaw a
+      turn left a
       forward ringRadius
 
       shape cube

@@ -58,21 +58,21 @@ symmetric y {
 
 part cell {
   branch {
-    roll turn.z
-    yaw turn.y
-    pitch turn.x
+    roll right turn.z
+    turn left turn.y
+    turn down turn.x
     shine 1
     sharpness 1
     blob(body_size)
     shape tube
     limb(2, body_size / 2)
-    yaw turn_2.y
-    pitch turn_2.x
-    roll turn_2.z
+    turn left turn_2.y
+    turn down turn_2.x
+    roll right turn_2.z
     limb(2, body_size / 2)
-    yaw turn_3.y
-    pitch turn_3.x
-    roll turn_3.z
+    turn left turn_3.y
+    turn down turn_3.x
+    roll right turn_3.z
     limb(2, body_size / 2)
   }
 }
@@ -89,8 +89,8 @@ part limb(depth, reach) {
       grow scale
       repeat 3 as k {
         branch {
-          roll 120 * k
-          pitch fork
+          roll right 120 * k
+          turn down fork
           limb(depth - 1, knot_size / (2 * scale))
         }
       }
@@ -115,9 +115,9 @@ part dendrite {
     if k < dendrite_length - 1 {
       let along = k / (dendrite_length - 1)
       forward stride / 2
-      yaw wiggle.y * sin(180 * wiggle_waves.y * along)
-      pitch wiggle.x * sin(180 * wiggle_waves.x * along)
-      roll wiggle.z * sin(180 * wiggle_waves.z * along)
+      turn left wiggle.y * sin(180 * wiggle_waves.y * along)
+      turn down wiggle.x * sin(180 * wiggle_waves.x * along)
+      roll right wiggle.z * sin(180 * wiggle_waves.z * along)
       grow 1 + swell * sin(180 * swell_waves * along)
       forward stride / 2
       colour nerve(1 - abs(1 - 2 * ((k + 1) / dendrite_length)))
@@ -126,9 +126,9 @@ part dendrite {
   // The last segment is cut short by what's left of the length.
   if rest > 0 {
     forward stride / 2
-    yaw wiggle.y * sin(180 * wiggle_waves.y)
-    pitch wiggle.x * sin(180 * wiggle_waves.x)
-    roll wiggle.z * sin(180 * wiggle_waves.z)
+    turn left wiggle.y * sin(180 * wiggle_waves.y)
+    turn down wiggle.x * sin(180 * wiggle_waves.x)
+    roll right wiggle.z * sin(180 * wiggle_waves.z)
     grow 1 + swell * sin(180 * swell_waves)
     grow (1, 1, rest)
     forward stride / 2
@@ -166,8 +166,8 @@ part line(a, b) {
   let d = b - a
   branch {
     move a
-    yaw atan2(d.x, d.z)
-    pitch -atan2(d.y, length((d.x, 0, d.z)))
+    turn left atan2(d.x, d.z)
+    turn up atan2(d.y, length((d.x, 0, d.z)))
     forward length(d) / 2
     grow (0.01, 0.01, length(d))
     lay

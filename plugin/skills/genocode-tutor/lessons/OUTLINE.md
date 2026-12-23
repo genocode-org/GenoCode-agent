@@ -15,9 +15,6 @@ Each exercise is set in words. The learner writes the code; see the rules in
 - **Exercise:** a tower of five cubes standing straight up. Then make it lean to one side.
 - **Common mistakes:** the turtle starts facing the viewer, so a first cone points at you (11.9), and
   the turtle's left is your right (11.3)
-- **Also in the samples:** `pitch`, `yaw` and `roll` with a signed angle, an older way to write the
-  same turns. Teach the words above, and show the second table in 11.3 when the learner first meets
-  the others: `pitch 30` is `turn down 30`, `yaw 30` is `turn left 30`, `roll 30` is `roll right 30`
 
 ## 2. Size
 

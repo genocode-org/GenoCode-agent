@@ -40,12 +40,12 @@ let body = spectrum(body_1, body_2, body_3)
 let fins = spectrum(fin_1, fin_2, fin_3)
 let flies = spectrum(fly_1, fly_2, fly_3)
 
-pitch 90
+turn down 90
 repeat 3 as k {
   if k > 0 {
-    yaw 60
+    turn left 60
     forward apart
-    yaw 60
+    turn left 60
   }
   if k == 2 {
     move (0, stray, 0)
@@ -62,8 +62,8 @@ repeat 3 as k {
 
 part fish {
   branch {
-    pitch dive
-    roll bank
+    turn down dive
+    roll right bank
     // The head and body are balls shrinking away as rings grow round them, so the fish changes
     // smoothly from one to the other.
     lay_ringed
@@ -72,13 +72,13 @@ part fish {
     repeat 26 as k {
       let along = k / 25
       let swell = 1 + sin(degrees(along * 10)) / 2.2
-      yaw degrees(0.07) * wave(flap)
+      turn left degrees(0.07) * wave(flap)
       reshape { grow (swell * 0.93, swell, thickness) }
       colour body(along)
       lay_ringed
       if k == 9 {
         branch {
-          yaw -90
+          turn right 90
           symmetric z {
             fin
           }
@@ -110,16 +110,16 @@ part lay_ringed {
 part fin {
   branch {
     grow max(fin_size, 0.2)
-    roll 90
+    roll right 90
     move (0, 0, 4)
     shape ball
     reshape { grow (1, 1, 6); forward 0.5 }
-    pitch fin_tilt
+    turn down fin_tilt
     // Every fin has all eleven beads: a bead past the length has shrunk to nothing, so beads grow
     // in and out smoothly while it morphs.
     repeat 11 as k {
-      pitch fin_curl
-      yaw fin_sweep
+      turn down fin_curl
+      turn left fin_sweep
       grow (1, 1, 0.9)
       colour fins(k / (fin_length - 1))
       lay { grow max(clamp(fin_length - k, 0, 1), 0.000001) }
@@ -133,7 +133,7 @@ part tail {
     move (0, 3, 0)
     shape cone
     grow (0.5, 1, 1)
-    pitch -80.2
+    turn up 80.2
     forward 3
     lay
   }
@@ -160,8 +160,8 @@ part fly {
     shape cone
     // Every fly has all fifteen cones, growing in and out like the fins' beads.
     repeat 15 as k {
-      pitch fly_curl
-      yaw fly_sweep
+      turn down fly_curl
+      turn left fly_sweep
       reshape { grow (1, 1, 1.1) }
       colour flies(k / (fly_length - 1))
       lay { grow max(clamp(fly_length - k, 0, 1), 0.000001) }

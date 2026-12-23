@@ -62,8 +62,8 @@ for i from 0 to 7 {
   // How much of this arm has grown: 1 when it's fully out, 0 when it's gone.
   let grown = clamp(arms - order[i], 0, 1)
   branch {
-    roll i * 45
-    pitch -90
+    roll right i * 45
+    turn up 90
     forward body.y * 0.45
     arm(shown(grown), i)
   }
@@ -78,7 +78,7 @@ part arm(grown, i) {
   for k from 1 to pieces {
     let along = k / pieces
     colour mix(skin, tip, along)
-    pitch curl / pieces * 6 + wave_by * swing * along * sin(i * 45 + 90)
+    turn down curl / pieces * 6 + wave_by * swing * along * sin(i * 45 + 90)
     lay { grow (1, 1, 2 * reach) }
     forward reach
     grow thin
