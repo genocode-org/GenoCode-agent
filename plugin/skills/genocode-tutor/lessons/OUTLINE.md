@@ -9,12 +9,15 @@ Each exercise is set in words. The learner writes the code; see the rules in
 
 ## 1. The turtle and a first creature
 
-- **Covers:** `creature`, comments, `shape`, `lay`, `forward`, `back`, `pitch`, `yaw`, `roll`,
-  `repeat`
+- **Covers:** `creature`, comments, `shape`, `lay`, `forward`, `back`, `turn up`, `turn down`,
+  `turn left`, `turn right`, `roll left`, `roll right`, `repeat`
 - **Read:** GETTING_STARTED.md, "The app" and "A first creature"; sections 2, 11.1–11.3
 - **Exercise:** a tower of five cubes standing straight up. Then make it lean to one side.
-- **Common mistakes:** the turtle starts facing the viewer, so a first cone points at you; positive
-  `pitch` tips the nose down (11.9)
+- **Common mistakes:** the turtle starts facing the viewer, so a first cone points at you (11.9), and
+  the turtle's left is your right (11.3)
+- **Also in the samples:** `pitch`, `yaw` and `roll` with a signed angle, an older way to write the
+  same turns. Teach the words above, and show the second table in 11.3 when the learner first meets
+  the others: `pitch 30` is `turn down 30`, `yaw 30` is `turn left 30`, `roll 30` is `roll right 30`
 
 ## 2. Size
 
@@ -74,14 +77,14 @@ Each exercise is set in words. The learner writes the code; see the rules in
 
 ## 8. Variants and morphing
 
-- **Covers:** `variant`, **Morph**, making variants blend smoothly
+- **Covers:** `variant`, **Morph**, making variants blend smoothly, `shuffle variants`
 - **Read:** GETTING_STARTED.md, "Variants, morphing and dancing"; sections 6.6, 19.3
 - **Study:** [Tentacles.genie](../examples/Tentacles.genie), variants as the
   stages of one life
 - **Exercise:** two variants of the lesson 7 creature; watch them in **Morph** and fix anything that
   pops in or out
 - **Common mistakes:** changing a count makes shapes appear or vanish suddenly; grow them in from
-  small instead
+  small instead; with `shuffle variants` any variant can follow any other, so every pair must blend
 
 ## 9. Time, music and dance
 
