@@ -1,6 +1,6 @@
 {
   "name": "@genocode/agent",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Let Claude design GenoCode creatures for you, or teach you to write them yourself, in Claude Code, Claude Desktop or any app that runs MCP servers.",
   "keywords": [
     "genocode",
